@@ -37,8 +37,8 @@ description: "tooo is the user's personal to-do list and focus timer, reached th
 
 | 用途 | 工具 | 参数（* 必填） | 说明 |
 | - | - | - | - |
-| 任务 | `list_tasks` | view、date、q、limit、cursor | view 取 today（默认）、week、month、inbox、action、waiting、reference、note、all、undated、overdue。today、week、month 以 date 为锚（默认今天），含已完成的。undated 是自己和步骤都没排日期、且未完成的顶层任务，overdue 是日期早于 date 且未完成的任务（重复任务生成的不算）。q 只保留标题含该文字的。limit 为一页的条数（1 到 200，默认 50）。每条带步骤树、各步用时和上级路径 parent_path。返回 view、date、total（总条数）、tasks 和 next_cursor。 |
-| 任务 | `get_task` | id* | 一条任务的全部信息：完整正文和正文版本 note_rev、步骤及各步状态和用时、重复规则（repeat_rule_id 是规则的 id）、时间、提醒 reminder（形式、响的时刻 fires_at、状态 status）、改到以后的次数 postponed（终身计数）。 |
+| 任务 | `list_tasks` | view、date、q、limit、cursor | view 取 today（默认）、week、month、inbox、action、waiting、reference、note、all、undated、overdue。today、week、month 以 date 为锚（默认今天），含已完成的。undated 是自己和步骤都没排日期、且未完成的顶层任务，overdue 是日期早于 date 且未完成的任务（重复任务生成的不算）。q 只保留标题含该文字的。limit 为一页的条数（1 到 200，默认 50）。每条带累计已计时分钟数 minutes（自身及所有后代步骤之和）、改到以后的次数 postponed（终身计数）、步骤树、各步用时和上级路径 parent_path。返回 view、date、total（总条数）、tasks 和 next_cursor。 |
+| 任务 | `get_task` | id* | 一条任务的全部信息：完整正文和正文版本 note_rev、累计已计时分钟数 minutes（自身及所有后代步骤之和）、步骤及各步状态和用时、重复规则（repeat_rule_id 是规则的 id）、时间、提醒 reminder（形式、响的时刻 fires_at、状态 status）、改到以后的次数 postponed（终身计数）。 |
 | 任务 | `create_task` | title*、id、type、date、time、reminder、steps、repeat、priority、pomodoros、category、note | 只给 title 进收件箱，给 date 排进那天。reminder 是提醒，见 4.12。steps 的每一项是字符串或 {title, steps}，可嵌套。repeat 为 {freq: daily 或 weekly, weekdays}。pomodoros 为预计番茄数（1 到 8）。category 如 工作、学习、健康、生活、睡眠，也可自定义。note 为纯文本正文。id 为可选的 UUID，见 4.15。remind、remind_before 是老写法，等于 reminder 的 {before}。 |
 | 任务 | `update_task` | id*、title、type、status、date、time、reminder、important_today、priority、pomodoros、category、note、note_rev、note_append、cue | 只传要改的字段，含义同 create_task。不能改步骤列表和重复规则，前者用 add_step，后者用 set_repeat、stop_repeat。步骤也用它改状态，步骤进入 in_progress 会自动开始计时。cue 是触发情境（做这件事的具体时机）。note 要同时带 note_rev，见 4.3。 |
 | 任务 | `complete_task` | id* | 任务和步骤都可以。 |
